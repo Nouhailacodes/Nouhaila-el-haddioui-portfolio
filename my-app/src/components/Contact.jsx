@@ -244,7 +244,7 @@ export default function Contact() {
           <div className="pt-4 border-t border-white/10 flex items-center gap-4">
             <span className="text-xs text-gray-400 font-mono">SOCIALS:</span>
             <a
-              href="https://linkedin.com/in/nouhaila-el-haddioui"
+              href="https://www.linkedin.com/in/nouhaila-el-haddioui/"
               target="_blank"
               rel="noreferrer"
               className="px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-purple-500 hover:bg-purple-500/10 text-xs font-medium flex items-center gap-2 transition duration-300"

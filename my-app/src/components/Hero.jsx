@@ -120,7 +120,7 @@ href={process.env.PUBLIC_URL + "/EL_HADDIOUI_Nouhaila_Fr.pdf"}
             </a>
 
             <a 
-              href="https://linkedin.com/in/nouhaila-elhaddioui" 
+              href="https://www.linkedin.com/in/nouhaila-el-haddioui/" 
               target="_blank" 
               rel="noopener noreferrer" 
               className="w-12 h-12 rounded-full bg-black/50 border border-white/10 backdrop-blur-md flex items-center justify-center hover:text-purple-400 hover:border-purple-500/50 hover:shadow-[0_0_15px_rgba(168,85,247,0.4)] transition duration-300"
