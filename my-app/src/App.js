@@ -6,8 +6,6 @@ import About from './components/About';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
 import Contact from './components/Contact';
-import AiWidget from './components/AiWidget';
-import CustomCursor from './components/CustomCursor';
 import Preloader from './components/Preloader';
 import ParticleBackground from './components/ParticleBackground';
 
@@ -29,7 +27,6 @@ export default function App() {
 
   const routes = ['/', '/about', '/skills', '/projects', '/contact'];
 
-  // 🖱️ التحكم فـ Wheel Scroll بحساب مسافة التمرير (Scroll Position)
   useEffect(() => {
     const handleWheel = (e) => {
       if (isScrolling.current) return;
@@ -37,24 +34,20 @@ export default function App() {
       const currentIndex = routes.indexOf(location.pathname);
       if (currentIndex === -1) return;
 
-      // حساب هل وصل المستخدم لأعلى أو أسفل الصفحة الحالية
       const scrollTop = window.scrollY || document.documentElement.scrollTop;
       const windowHeight = window.innerHeight;
       const scrollHeight = document.documentElement.scrollHeight;
 
-      // هامش صغير لضمان دقة الحساب (5px)
       const isAtBottom = Math.ceil(scrollTop + windowHeight) >= scrollHeight - 5;
       const isAtTop = scrollTop <= 5;
 
       if (e.deltaY > 30) {
-        // Scroll Down -> دوز للصفحة الموالية غير إلا وصل للتحت ديال الصفحة الحالية
         if (isAtBottom && currentIndex < routes.length - 1) {
           isScrolling.current = true;
           navigate(routes[currentIndex + 1]);
           setTimeout(() => { isScrolling.current = false; }, 900);
         }
       } else if (e.deltaY < -30) {
-        // Scroll Up -> ارجع للصفحة السابقة غير إلا كان الفوق ديال الصفحة الحالية
         if (isAtTop && currentIndex > 0) {
           isScrolling.current = true;
           navigate(routes[currentIndex - 1]);
@@ -96,7 +89,6 @@ export default function App() {
       {loading && <Preloader onComplete={() => setLoading(false)} />}
 
       <ParticleBackground />
-      <CustomCursor />
       <ScrollToTop />
       <Navbar darkMode={darkMode} toggleTheme={toggleTheme} />
       
@@ -109,8 +101,6 @@ export default function App() {
           <Route path="/contact" element={<Contact />} />
         </Routes>
       </main>
-
-      <AiWidget />
     </div>
   );
 }

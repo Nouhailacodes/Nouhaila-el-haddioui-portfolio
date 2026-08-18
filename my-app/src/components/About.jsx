@@ -42,7 +42,7 @@ export default function About() {
 <div className="mb-12 sm:mb-16 text-left border-l-2 border-purple-500/50 pl-4 sm:pl-6">
   <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md text-xs font-mono mb-4 text-gray-300 shadow-inner group hover:border-purple-500/40 transition duration-300">
   <span className="w-2 h-2 rounded-full bg-purple-400 animate-ping"></span>
-  <span className="text-purple-400 font-semibold tracking-wider uppercase">01 / ABOUT ME</span>
+  <span className="text-purple-400 font-semibold tracking-wider uppercase">02 / ABOUT ME</span>
   <span className="text-gray-600">|</span>
   <span className="text-gray-400">Architecting Ideas</span>
 </div>
