@@ -101,7 +101,7 @@ export default function Hero() {
             </Link>
 
             <a
-href={process.env.PUBLIC_URL + "/CV.pdf"}
+href={process.env.PUBLIC_URL + "/EL_HADDIOUI_Nouhaila_Fr.pdf"}
               download="Nouhaila_ELHADDIOUI_CV.pdf"
               className="border border-gray-700 bg-black/40 backdrop-blur-sm text-gray-300 px-8 py-3.5 rounded-full font-semibold hover:bg-gray-800 hover:text-white hover:border-purple-500/50 transition flex items-center gap-2 cursor-pointer shadow-[0_0_15px_rgba(0,0,0,0.3)]"
             >
