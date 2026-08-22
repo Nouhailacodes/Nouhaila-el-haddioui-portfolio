@@ -1,5 +1,4 @@
 import React, { useState, useRef } from 'react';
-import emailjs from '@emailjs/browser';
 import { 
   FaEnvelope, 
   FaPhone, 
@@ -47,34 +46,39 @@ export default function Contact() {
     }
   ];
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
     setStatusMessage(null);
 
-    const SERVICE_ID = 'service_amy0ge5';
-    const TEMPLATE_ID = 'template_9sxagmb'; 
-    const PUBLIC_KEY = 'QjDMhgnD4zqesLEqv'; 
+    try {
+      const response = await fetch('http://localhost:5000/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          subject: selectedSubject,
+          message: formData.message,
+        }),
+      });
 
-    const templateParams = {
-      from_name: formData.name,
-      from_email: formData.email,
-      subject: selectedSubject,
-      message: formData.message,
-    };
+      const data = await response.json();
 
-    emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams, PUBLIC_KEY)
-      .then((response) => {
-        console.log('SUCCESS!', response.status, response.text);
+      if (response.ok && data.success) {
         setLoading(false);
         setStatusMessage('success');
         setFormData({ name: '', email: '', message: '' });
-      })
-      .catch((err) => {
-        console.error('FAILED...', err);
-        setLoading(false);
-        setStatusMessage('error');
-      });
+      } else {
+        throw new Error(data.error || 'Failed to send message');
+      }
+    } catch (err) {
+      console.error('FAILED...', err);
+      setLoading(false);
+      setStatusMessage('error');
+    }
   };
 
   return (
@@ -196,19 +200,18 @@ export default function Contact() {
         {/* 👉 2. Info Grid */}
         <div className="lg:col-span-5 order-1 lg:order-2 space-y-8">
           
-          {/* Header Section */}
-        <div className="space-y-4">
-  <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-tight">
-    Have an Idea? <br />
-    <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500">
-      Let’s Build It.
-    </span>
-  </h2>
+          <div className="space-y-4">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-tight">
+              Have an Idea? <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500">
+                Let’s Build It.
+              </span>
+            </h2>
 
-  <p className="text-gray-400 text-sm sm:text-base leading-relaxed">
-    Available for freelance work and collaborations.
-  </p>
-</div>
+            <p className="text-gray-400 text-sm sm:text-base leading-relaxed">
+              Available for freelance work and collaborations.
+            </p>
+          </div>
 
           {/* Contact Cards */}
           <div className="grid grid-cols-1 gap-4">
