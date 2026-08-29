@@ -42,7 +42,7 @@ export default function Contact() {
             method="POST"
             className="p-6 sm:p-8 md:p-10 rounded-3xl border border-white/10 bg-white/5 backdrop-blur-md shadow-2xl space-y-6 hover:border-purple-500/40 transition-all duration-300"
           >
-            {/* FormSubmit Configurations */}
+            {/* FormSubmit Directives */}
             <input type="hidden" name="_subject" value={`New Portfolio Message: ${selectedSubject}`} />
             <input type="hidden" name="_captcha" value="false" />
             <input type="hidden" name="_template" value="table" />
@@ -52,7 +52,7 @@ export default function Contact() {
                 Send a Direct Message
               </h3>
               <p className="text-xs sm:text-sm text-gray-400 mt-1">
-                Fill out the form below and I'll respond as soon as possible.
+                Fill out the form below and I'll respond within 24 hours.
               </p>
             </div>
 
